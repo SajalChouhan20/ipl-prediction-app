@@ -1,0 +1,30 @@
+Why pip failed on NumPy
+-----------------------
+Your default Python is 3.14. NumPy / scikit-learn often have no pre-built wheels for
+the newest Python yet, so pip downloads source and tries to compile — that fails
+with GCC errors on Windows.
+
+What to do (pick one)
+---------------------
+
+A) You already have Python 3.13 on this PC — use it for the venv (recommended):
+
+   cd ml-service
+   rmdir /s /q .venv
+   py -3.13 -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   python -m pip install --upgrade pip wheel
+   pip install -r requirements.txt
+
+   Check: python --version   → should show 3.13.x
+
+B) Install Python 3.12 (64-bit) from https://www.python.org/downloads/ then:
+
+   py -3.12 -m venv .venv
+   (same activate + pip install as above)
+
+C) If you must use only 3.14: wait for wheels or use a prebuilt conda environment;
+   source builds need a modern compiler toolchain.
+
+Your train.py may have worked if it used another Python that already had packages;
+uvicorn should run in the same venv where you install requirements.

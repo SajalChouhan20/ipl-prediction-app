@@ -1,0 +1,11 @@
+# Windows: create the venv with Python 3.11–3.13, e.g. py -3.13 -m venv .venv
+# Python 3.14 often has no wheels for numpy/sklearn yet (pip will try to compile).
+
+fastapi>=0.115,<1
+uvicorn[standard]>=0.34,<1
+pydantic>=2.10,<3
+numpy>=2.0,<3
+pandas>=2.2,<3
+scikit-learn>=1.5,<2
+joblib>=1.4,<2
+python-multipart>=0.0.9,<1

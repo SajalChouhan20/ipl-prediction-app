@@ -1,0 +1,6 @@
+# Keep datasets local (large files)
+*.csv
+*.zip
+*.xlsx
+*.parquet
+!.gitignore

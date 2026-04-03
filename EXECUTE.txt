@@ -1,0 +1,53 @@
+IPL Prediction Platform — run order (Windows PowerShell)
+
+Prerequisites: Node.js, Python 3.11–3.13 for ML (avoid 3.14 until wheels exist).
+See ml-service\PYTHON_VERSION.txt. Optional MongoDB.
+
+--- ONE-TIME SETUP ---
+
+1) Python ML service — force venv to 3.13 (not 3.14):
+   cd Desktop\ipl-prediction-platform\ml-service
+   py -3.13 -m venv .venv
+   (If py -3.13 fails, install Python 3.13 or use py -3.12 -m venv .venv)
+   .\.venv\Scripts\Activate.ps1
+   python -m pip install --upgrade pip wheel
+   pip install -r requirements.txt
+
+2) Train model from your data\IPL.csv (already default path)
+   python train.py
+   (or: python train.py --csv "..\data\IPL.csv")
+
+3) Node API
+   cd Desktop\ipl-prediction-platform\server
+   npm install
+   copy .env.example .env
+   (Edit .env: set MONGODB_URI if you use MongoDB, or leave unset.)
+
+4) React client
+   cd Desktop\ipl-prediction-platform\client
+   npm install
+
+--- EVERY TIME YOU DEVELOP — THREE TERMINALS ---
+
+IMPORTANT: Start Terminal A FIRST. If you see ECONNREFUSED 127.0.0.1:8000, the ML
+service below is not running.
+
+Terminal A — ML (port 8000) — REQUIRED
+   cd Desktop\ipl-prediction-platform\ml-service
+   .\start-ml.ps1
+   OR manually:
+   .\.venv\Scripts\Activate.ps1
+   uvicorn main:app --reload --host 127.0.0.1 --port 8000
+   Wait until you see: Uvicorn running on http://127.0.0.1:8000
+
+Terminal B — API (port 5000)
+   cd Desktop\ipl-prediction-platform\server
+   npm run dev
+
+Terminal C — Web (port 5173)
+   cd Desktop\ipl-prediction-platform\client
+   npm run dev
+
+Open: http://localhost:5173
+
+After re-training, restart Terminal A or POST http://127.0.0.1:8000/reload-model

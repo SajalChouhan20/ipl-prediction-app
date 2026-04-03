@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bebas Neue", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-ipl-navy: #0a1628;
+  --color-ipl-navy-light: #132238;
+  --color-ipl-gold: #f5c518;
+  --color-ipl-orange: #ff6b00;
+  --color-ipl-blue: #1e3a5f;
+  --color-ipl-accent: #00d4aa;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply m-0 min-h-dvh antialiased text-slate-100;
+    font-family: var(--font-body);
+    background:
+      radial-gradient(ellipse 120% 80% at 50% -20%, rgba(245, 197, 24, 0.12), transparent),
+      radial-gradient(ellipse 80% 50% at 100% 50%, rgba(255, 107, 0, 0.08), transparent),
+      linear-gradient(180deg, #0a1628 0%, #0d1f35 40%, #0a1628 100%);
+  }
+}
+
+/* Stitched pitch line decoration */
+.ipl-stripe {
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 8px,
+    rgba(245, 197, 24, 0.06) 8px,
+    rgba(245, 197, 24, 0.06) 10px
+  );
+}
